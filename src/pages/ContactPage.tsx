@@ -48,73 +48,73 @@ export function ContactPage() {
     <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
 
-      <div className="mt-6 border-b border-[#E8E0D6] pb-6">
-        <h1 className="font-display text-4xl font-medium text-[#2C1B1A] sm:text-5xl">
+      <div className="mt-6 border-b border-[#F3D9CB] pb-6">
+        <h1 className="font-display text-4xl font-medium text-[#422B26] sm:text-5xl">
           Contact ANIYIZHAI
         </h1>
-        <p className="mt-2 max-w-[58ch] text-sm text-[#6E5250]">
+        <p className="mt-2 max-w-[58ch] text-sm text-[#765D54]">
           Reach our Pollachi studio directly on WhatsApp, phone, or email for fabric queries, bulk festive orders, or shipping support.
         </p>
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-5">
-          <div className="border border-[#E8E0D6] bg-[#FAF7F2] p-6 space-y-5">
-            <h2 className="font-heading text-xl text-[#2C1B1A]">Studio Details</h2>
+          <div className="border border-[#F3D9CB] bg-[#FBECE3] p-6 space-y-5">
+            <h2 className="font-heading text-xl text-[#422B26]">Studio Details</h2>
 
-            <div className="flex items-start gap-3 text-sm text-[#442C2B]">
+            <div className="flex items-start gap-3 text-sm text-[#7A1F32]">
               <MapPin size={19} weight="light" className="mt-0.5 shrink-0" />
               <div>
-                <p className="font-semibold text-[#2C1B1A]">Location</p>
-                <p className="text-[#6E5250]">Pollachi, Tamil Nadu, India</p>
+                <p className="font-semibold text-[#422B26]">Location</p>
+                <p className="text-[#765D54]">Pollachi, Tamil Nadu, India</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 text-sm text-[#442C2B]">
+            <div className="flex items-start gap-3 text-sm text-[#7A1F32]">
               <WhatsappLogo size={19} weight="light" className="mt-0.5 shrink-0" />
               <div>
-                <p className="font-semibold text-[#2C1B1A]">WhatsApp Orders & Styling</p>
+                <p className="font-semibold text-[#422B26]">WhatsApp Orders & Styling</p>
                 <a
                   href={buildWhatsAppLink('Namaste ANIYIZHAI, I would like to connect with your team.')}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#6E5250] hover:text-[#2C1B1A] underline underline-offset-2"
+                  className="text-[#765D54] hover:text-[#422B26] underline underline-offset-2"
                 >
                   {WHATSAPP_DISPLAY}
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 text-sm text-[#442C2B]">
+            <div className="flex items-start gap-3 text-sm text-[#7A1F32]">
               <Phone size={19} weight="light" className="mt-0.5 shrink-0" />
               <div>
-                <p className="font-semibold text-[#2C1B1A]">Phone Support</p>
-                <a href="tel:+919156997070" className="text-[#6E5250] hover:text-[#2C1B1A]">
+                <p className="font-semibold text-[#422B26]">Phone Support</p>
+                <a href="tel:+919156997070" className="text-[#765D54] hover:text-[#422B26]">
                   {PHONE_DISPLAY}
                 </a>
-                <p className="text-xs text-[#6E5250] mt-0.5">Mon to Sat, 10:00 AM to 6:30 PM IST</p>
+                <p className="text-xs text-[#765D54] mt-0.5">Mon to Sat, 10:00 AM to 6:30 PM IST</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 text-sm text-[#442C2B]">
+            <div className="flex items-start gap-3 text-sm text-[#7A1F32]">
               <EnvelopeSimple size={19} weight="light" className="mt-0.5 shrink-0" />
               <div>
-                <p className="font-semibold text-[#2C1B1A]">Email</p>
-                <a href={`mailto:${STORE_EMAIL}`} className="text-[#6E5250] hover:text-[#2C1B1A]">
+                <p className="font-semibold text-[#422B26]">Email</p>
+                <a href={`mailto:${STORE_EMAIL}`} className="text-[#765D54] hover:text-[#422B26]">
                   {STORE_EMAIL}
                 </a>
               </div>
             </div>
 
-            <div className="flex items-start gap-3 text-sm text-[#442C2B]">
+            <div className="flex items-start gap-3 text-sm text-[#7A1F32]">
               <InstagramLogo size={19} weight="light" className="mt-0.5 shrink-0" />
               <div>
-                <p className="font-semibold text-[#2C1B1A]">Instagram</p>
+                <p className="font-semibold text-[#422B26]">Instagram</p>
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#6E5250] hover:text-[#2C1B1A] underline underline-offset-2"
+                  className="text-[#765D54] hover:text-[#422B26] underline underline-offset-2"
                 >
                   {INSTAGRAM_HANDLE}
                 </a>
@@ -127,15 +127,15 @@ export function ContactPage() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="border border-[#E8E0D6] bg-[#FAF7F2] p-6 sm:p-8 space-y-5"
+            className="border border-[#F3D9CB] bg-[#FBECE3] p-6 sm:p-8 space-y-5"
           >
-            <h2 className="font-heading text-2xl text-[#2C1B1A]">
+            <h2 className="font-heading text-2xl text-[#422B26]">
               Send an Inquiry via WhatsApp
             </h2>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="contact-name" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C1B1A]">
+                <label htmlFor="contact-name" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26]">
                   Your Name *
                 </label>
                 <input
@@ -145,12 +145,12 @@ export function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name"
-                  className="border border-[#D6CBBF] bg-[#F4EFE6] px-4 py-3 text-sm text-[#2C1B1A] placeholder:text-[#6E5250]/70 focus:border-[#442C2B] focus:outline-none"
+                  className="border border-[#DFBFAE] bg-[#F7E2D5] px-4 py-3 text-sm text-[#422B26] placeholder:text-[#765D54]/70 focus:border-[#7A1F32] focus:outline-none"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="contact-phone" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C1B1A]">
+                <label htmlFor="contact-phone" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26]">
                   Phone Number (Optional)
                 </label>
                 <input
@@ -159,20 +159,20 @@ export function ContactPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="10-digit mobile number"
-                  className="border border-[#D6CBBF] bg-[#F4EFE6] px-4 py-3 text-sm text-[#2C1B1A] placeholder:text-[#6E5250]/70 focus:border-[#442C2B] focus:outline-none"
+                  className="border border-[#DFBFAE] bg-[#F7E2D5] px-4 py-3 text-sm text-[#422B26] placeholder:text-[#765D54]/70 focus:border-[#7A1F32] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="contact-topic" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C1B1A]">
+              <label htmlFor="contact-topic" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26]">
                 Topic
               </label>
               <select
                 id="contact-topic"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="border border-[#D6CBBF] bg-[#F4EFE6] px-4 py-3 text-sm text-[#2C1B1A] focus:border-[#442C2B] focus:outline-none"
+                className="border border-[#DFBFAE] bg-[#F7E2D5] px-4 py-3 text-sm text-[#422B26] focus:border-[#7A1F32] focus:outline-none"
               >
                 <option value="Product & Fabric Inquiry">Product & Fabric Inquiry</option>
                 <option value="Existing Order / Tracking">Existing Order / Tracking</option>
@@ -182,7 +182,7 @@ export function ContactPage() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="contact-msg" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2C1B1A]">
+              <label htmlFor="contact-msg" className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26]">
                 Message *
               </label>
               <textarea
@@ -192,7 +192,7 @@ export function ContactPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share the product name, SKU, or question you need help with"
-                className="border border-[#D6CBBF] bg-[#F4EFE6] px-4 py-3 text-sm text-[#2C1B1A] placeholder:text-[#6E5250]/70 focus:border-[#442C2B] focus:outline-none"
+                className="border border-[#DFBFAE] bg-[#F7E2D5] px-4 py-3 text-sm text-[#422B26] placeholder:text-[#765D54]/70 focus:border-[#7A1F32] focus:outline-none"
               />
             </div>
 
@@ -200,7 +200,7 @@ export function ContactPage() {
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 bg-[#442C2B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#F4EFE6] hover:bg-[#2C1B1A]"
+              className="inline-flex items-center gap-2 bg-[#7A1F32] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#F7E2D5] hover:bg-[#422B26]"
             >
               <WhatsappLogo size={18} weight="light" />
               <span>Send Message on WhatsApp</span>

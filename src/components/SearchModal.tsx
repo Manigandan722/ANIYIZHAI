@@ -53,25 +53,25 @@ export function SearchModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
-            className="fixed inset-0 bg-[#2C1B1A]/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#422B26]/45 backdrop-blur-[2px]"
           />
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 mx-auto w-full border-b border-[#E8E0D6] bg-[#FAF7F2] px-4 py-8 sm:px-6 lg:px-8"
+            className="relative z-10 mx-auto w-full border-b border-[#F3D9CB] bg-[#FBECE3] px-4 py-8 sm:px-6 lg:px-8"
           >
             <div className="mx-auto max-w-4xl">
               <div className="flex items-center justify-between mb-5">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6E5250]">
+                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#765D54]">
                   Search ANIYIZHAI Collection
                 </span>
                 <button
                   type="button"
                   onClick={closeModal}
                   aria-label="Close search"
-                  className="p-1.5 text-[#442C2B] hover:text-[#2C1B1A]"
+                  className="p-1.5 text-[#7A1F32] hover:text-[#422B26]"
                 >
                   <X size={20} weight="light" />
                 </button>
@@ -81,7 +81,7 @@ export function SearchModal() {
                 <MagnifyingGlass
                   size={20}
                   weight="light"
-                  className="pointer-events-none absolute left-4 text-[#6E5250]"
+                  className="pointer-events-none absolute left-4 text-[#765D54]"
                 />
                 <input
                   ref={inputRef}
@@ -90,22 +90,22 @@ export function SearchModal() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Chanderi salwar, Banarasi dupatta, Chettinad saree, Ajrakh..."
                   aria-label="Search products"
-                  className="w-full border border-[#D6CBBF] bg-[#F4EFE6] py-3.5 pl-12 pr-28 text-sm text-[#2C1B1A] placeholder:text-[#6E5250]/80 focus:border-[#442C2B] focus:outline-none"
+                  className="w-full border border-[#DFBFAE] bg-[#F7E2D5] py-3.5 pl-12 pr-28 text-sm text-[#422B26] placeholder:text-[#765D54]/80 focus:border-[#7A1F32] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 bg-[#442C2B] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F4EFE6] hover:bg-[#2C1B1A]"
+                  className="absolute right-2 bg-[#7A1F32] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F7E2D5] hover:bg-[#422B26]"
                 >
                   Search
                 </button>
               </form>
 
               <div className="mt-6">
-                <p className="text-xs uppercase tracking-[0.14em] text-[#6E5250] mb-3">
+                <p className="text-xs uppercase tracking-[0.14em] text-[#765D54] mb-3">
                   {query.trim() ? 'Matching Pieces' : 'Suggested Highlights'}
                 </p>
                 {matches.length === 0 ? (
-                  <p className="py-4 text-sm text-[#6E5250]">
+                  <p className="py-4 text-sm text-[#765D54]">
                     No textiles matched "{query}". Try searching by fabric like Chanderi,
                     Chettinad, Organza, or Ajrakh.
                   </p>
@@ -116,19 +116,19 @@ export function SearchModal() {
                         key={product.id}
                         to={`/product/${product.slug}`}
                         onClick={closeModal}
-                        className="flex items-center gap-3 border border-[#E8E0D6] bg-[#F4EFE6]/60 p-2.5 transition-colors hover:border-[#442C2B]"
+                        className="flex items-center gap-3 border border-[#F3D9CB] bg-[#F7E2D5]/60 p-2.5 transition-colors hover:border-[#7A1F32]"
                       >
                         <img
                           src={product.images[0]}
                           alt={product.name}
-                          className="h-16 w-12 shrink-0 object-cover"
+                          className="vintage-photo h-16 w-12 shrink-0 object-cover"
                         />
                         <div className="min-w-0">
-                          <p className="truncate font-heading text-sm text-[#2C1B1A]">
+                          <p className="truncate font-heading text-sm text-[#422B26]">
                             {product.name}
                           </p>
-                          <p className="text-xs text-[#6E5250]">{product.fabric}</p>
-                          <p className="mt-0.5 text-xs font-semibold text-[#2C1B1A]">
+                          <p className="text-xs text-[#765D54]">{product.fabric}</p>
+                          <p className="mt-0.5 text-xs font-semibold text-[#422B26]">
                             {formatINR(product.sellingPrice)}
                           </p>
                         </div>
@@ -142,7 +142,7 @@ export function SearchModal() {
                     <button
                       type="button"
                       onClick={handleSubmit}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#442C2B] hover:text-[#2C1B1A]"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#7A1F32] hover:text-[#422B26]"
                     >
                       <span>View all results</span>
                       <ArrowRight size={14} weight="light" />

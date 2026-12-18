@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -12,7 +13,20 @@ import { motion } from 'motion/react';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES, PRODUCTS } from '../data/products';
 import { formatINR } from '../utils/format';
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../utils/whatsapp';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, buildWhatsAppLink } from '../utils/whatsapp';
+
+const HERO_SLIDES = [
+  {
+    image: '/images/hero-banner.jpg',
+    alt: 'Woman draped in warm ivory and burgundy handloom saree',
+    position: 'object-top',
+  },
+  {
+    image: '/images/about-atelier.jpg',
+    alt: 'Sunlit ANIYIZHAI handloom studio interior in Pollachi',
+    position: 'object-center',
+  },
+];
 
 const WHY_PILLARS = [
   {
@@ -52,116 +66,156 @@ const IG_GALLERY = [
 ];
 
 export function HomePage() {
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [conciergeNote, setConciergeNote] = useState('');
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5200);
+    return () => window.clearInterval(id);
+  }, []);
+
   const newArrivals = PRODUCTS.filter((p) => p.isNewArrival).slice(0, 4);
-  const bestSellers = PRODUCTS.filter((p) => p.isBestSeller);
-  const spotlightSeller = bestSellers[0];
-  const gridSellers = bestSellers.slice(1, 5);
+  const bestSellers = PRODUCTS.filter((p) => p.isBestSeller).slice(0, 6);
+
+  const handleConciergeSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = conciergeNote.trim()
+      ? `Namaste ANIYIZHAI, I am looking for: ${conciergeNote.trim()}`
+      : 'Namaste ANIYIZHAI, I would like styling recommendations from your latest weaves.';
+    window.open(buildWhatsAppLink(text), '_blank', 'noopener,noreferrer');
+    setConciergeNote('');
+  };
 
   return (
-    <div>
-      {/* SECTION 2: HERO BANNER */}
-      <section className="mx-auto max-w-[1400px] px-4 pt-6 pb-12 sm:px-6 lg:px-8 lg:pt-10 lg:pb-16">
-        <div className="grid min-h-[76dvh] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="order-2 lg:order-1 lg:col-span-5 space-y-6"
+    <div className="bg-[#F7E2D5] text-[#422B26]">
+      {/* 1. VINTAGE FULL-BLEED EDITORIAL HERO BANNER */}
+      <section className="relative h-[clamp(380px,54vw,590px)] w-full overflow-hidden bg-[#F3D9CB]">
+        {HERO_SLIDES.map((slide, idx) => (
+          <div
+            key={slide.image}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              idx === heroIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
           >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6E5250]">
-              Pollachi Handloom Boutique
-            </p>
-            <h1 className="font-display text-4xl font-medium leading-[1.06] tracking-tight text-[#2C1B1A] sm:text-5xl xl:text-6xl">
+            <img
+              src={slide.image}
+              alt={slide.alt}
+              className={`vintage-photo h-full w-full object-cover ${slide.position}`}
+            />
+          </div>
+        ))}
+
+        {/* Warm vintage wine vignette */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#3A1C1B]/80 via-[#3A1C1B]/28 to-transparent"
+        />
+
+        <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-5 pb-10 sm:px-8 sm:pb-14">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
+            className="max-w-xl space-y-3"
+          >
+            <h1 className="font-display text-4xl font-normal leading-[1.05] text-[#FBECE3] sm:text-5xl lg:text-6xl">
               Tradition, Woven{' '}
-              <span className="italic font-normal leading-[1.12] pb-1 inline-block">
+              <span className="italic leading-[1.12] pb-1 inline-block">
                 with Grace.
               </span>
             </h1>
-            <p className="max-w-[44ch] text-base leading-relaxed text-[#442C2B]/90">
-              Discover curated salwar materials, handwoven dupattas, traditional
-              sarees, and exquisite dress fabrics crafted across India.
+            <p className="max-w-[44ch] font-heading text-sm leading-relaxed text-[#F5DFD3] sm:text-base">
+              Handcrafted salwar materials, designer dupattas, traditional sarees,
+              and fine dress fabrics curated across India.
             </p>
-            <div className="flex flex-wrap items-center gap-5 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 to="/collections"
-                className="inline-flex items-center justify-center bg-[#442C2B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F4EFE6] transition-all hover:bg-[#2C1B1A] active:scale-[0.98]"
+                className="inline-flex items-center justify-center border border-[#FBECE3]/40 bg-[#7A1F32] px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FBECE3] transition-colors hover:bg-[#641829] active:scale-[0.98]"
               >
                 SHOP COLLECTION
               </Link>
               <Link
                 to="/new-arrivals"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#442C2B] border-b border-[#D3B991] pb-1 transition-colors hover:border-[#442C2B] hover:text-[#2C1B1A]"
+                className="inline-flex items-center gap-1.5 border-b border-[#B18A55] pb-1 text-[11px] uppercase tracking-[0.16em] text-[#FBECE3] hover:text-[#F0D5C7]"
               >
                 <span>New Arrivals</span>
-                <ArrowRight size={14} weight="light" />
+                <ArrowRight size={13} weight="light" />
               </Link>
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 lg:order-2 lg:col-span-7"
-          >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E8E0D6] lg:aspect-[16/11]">
-              <img
-                src="/images/hero-banner.jpg"
-                alt="Woman draped in warm ivory and deep burgundy ANIYIZHAI handloom saree"
-                className="h-full w-full object-cover object-top"
+          {/* Subtle slide switcher */}
+          <div className="absolute right-6 bottom-6 flex items-center gap-2">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.image}
+                type="button"
+                aria-label={`Show banner slide ${idx + 1}`}
+                onClick={() => setHeroIndex(idx)}
+                className={`h-2 transition-all ${
+                  idx === heroIndex ? 'w-6 bg-[#FBECE3]' : 'w-2 bg-[#FBECE3]/45'
+                }`}
               />
-            </div>
-          </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* SECTION 3: SHOP BY COLLECTION */}
-      <section className="mx-auto max-w-[1400px] border-t border-[#E8E0D6] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mb-10 flex items-end justify-between gap-4">
-          <h2 className="font-heading text-3xl font-normal text-[#2C1B1A] sm:text-4xl">
+      {/* 2. VINTAGE CENTERED BRAND INTRO STATEMENT */}
+      <section className="mx-auto max-w-4xl px-5 py-14 text-center sm:py-16">
+        <p className="text-[10px] uppercase tracking-[0.26em] text-[#7A1F32]">
+          Elegance Woven in Tradition
+        </p>
+        <h2 className="mt-4 font-display text-3xl font-normal leading-tight text-[#7A1F32] sm:text-5xl">
+          Heirloom Weaves for Everyday Grace
+        </h2>
+        <p className="mx-auto mt-4 max-w-[660px] font-heading text-base leading-[1.75] text-[#765D54] sm:text-[17px]">
+          Every ANIYIZHAI textile carries the quiet warmth of South Indian craft,
+          paired with breathable natural fibres and honest pricing from ₹500 to ₹2,000.
+        </p>
+      </section>
+
+      {/* 3. SHOP BY COLLECTION (Vintage Gradient Overlay Cards) */}
+      <section className="mx-auto max-w-[1400px] px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mb-9 text-center">
+          <h2 className="font-heading text-3xl font-normal text-[#7A1F32] sm:text-4xl">
             Shop by Collection
           </h2>
-          <Link
-            to="/collections"
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#442C2B] hover:text-[#2C1B1A]"
-          >
-            <span>Explore All</span>
-            <ArrowRight size={14} weight="light" />
-          </Link>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((category, idx) => (
             <motion.div
               key={category.slug}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.06 }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
             >
-              <Link to={`/collections/${category.slug}`} className="group block">
-                <div className="aspect-[3/4] w-full overflow-hidden bg-[#E8E0D6]">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="pt-4 flex items-baseline justify-between gap-2 border-b border-[#E8E0D6] pb-3">
-                  <div>
-                    <h3 className="font-heading text-lg font-medium text-[#2C1B1A]">
-                      {category.shortName}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-[#6E5250]">
-                      {category.featuredNote}
-                    </p>
-                  </div>
-                  <ArrowRight
-                    size={16}
-                    weight="light"
-                    className="shrink-0 text-[#442C2B] transition-transform duration-300 group-hover:translate-x-1"
-                  />
+              <Link
+                to={`/collections/${category.slug}`}
+                className="group relative flex aspect-[4/5] w-full items-end overflow-hidden border border-[#D9B8A8] bg-[#F3D9CB]"
+              >
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  loading="lazy"
+                  className="vintage-photo absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#3A1C1B]/85 via-[#3A1C1B]/20 to-transparent"
+                />
+                <div className="relative z-10 w-full p-5 text-[#FBECE3]">
+                  <h3 className="font-heading text-2xl font-normal leading-tight text-[#FBECE3]">
+                    {category.shortName}
+                  </h3>
+                  <span className="mt-1.5 block text-[9px] uppercase tracking-[0.18em] text-[#F5DFD3]">
+                    {category.featuredNote}
+                  </span>
                 </div>
               </Link>
             </motion.div>
@@ -169,134 +223,67 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: NEW ARRIVALS */}
-      <section className="mx-auto max-w-[1400px] border-t border-[#E8E0D6] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mb-10 flex items-end justify-between gap-4">
-          <h2 className="font-heading text-3xl font-normal text-[#2C1B1A] sm:text-4xl">
-            New Arrivals
-          </h2>
-          <Link
-            to="/new-arrivals"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#442C2B] border-b border-[#D3B991] pb-0.5 hover:border-[#442C2B]"
-          >
-            <span>View All</span>
-            <ArrowRight size={14} weight="light" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {newArrivals.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </section>
-
-      {/* SECTION 5: BEST SELLERS (Asymmetric Editorial Spotlight) */}
-      <section className="border-t border-[#E8E0D6] bg-[#FAF7F2]">
-        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="mb-10 flex items-end justify-between gap-4">
-            <h2 className="font-heading text-3xl font-normal text-[#2C1B1A] sm:text-4xl">
-              Best Sellers
+      {/* 4. NEW ARRIVALS (Soft Vintage Paper Band) */}
+      <section className="border-t border-b border-[#DFBFAE] bg-[#FBECE3]">
+        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <div className="mb-10 flex flex-col items-center text-center">
+            <h2 className="font-heading text-3xl font-normal text-[#7A1F32] sm:text-4xl">
+              New Arrivals
             </h2>
             <Link
-              to="/best-sellers"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#442C2B] border-b border-[#D3B991] pb-0.5 hover:border-[#442C2B]"
+              to="/new-arrivals"
+              className="mt-3 inline-block border-b border-[#B18A55] pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7A1F32] hover:border-[#7A1F32]"
             >
-              <span>Shop Most Loved</span>
-              <ArrowRight size={14} weight="light" />
+              View All New Arrivals
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Lead Highlight */}
-            {spotlightSeller && (
-              <div className="lg:col-span-5">
-                <Link
-                  to={`/product/${spotlightSeller.slug}`}
-                  className="group flex h-full flex-col border border-[#E8E0D6] bg-[#F4EFE6]"
-                >
-                  <div className="aspect-[3/4] w-full overflow-hidden bg-[#E8E0D6]">
-                    <img
-                      src={spotlightSeller.images[0]}
-                      alt={spotlightSeller.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-6">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.16em] text-[#6E5250]">
-                        {spotlightSeller.fabric}
-                      </p>
-                      <h3 className="mt-1.5 font-heading text-2xl font-normal text-[#2C1B1A]">
-                        {spotlightSeller.name}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#6E5250] line-clamp-2">
-                        {spotlightSeller.description}
-                      </p>
-                    </div>
-                    <div className="mt-5 flex items-center justify-between border-t border-[#E8E0D6] pt-4">
-                      <span className="text-base font-semibold text-[#2C1B1A]">
-                        {formatINR(spotlightSeller.sellingPrice)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#442C2B]">
-                        <span>View Piece</span>
-                        <ArrowRight size={14} weight="light" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </div>
-            )}
-
-            {/* Right 2x2 Grid */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
-              {gridSellers.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {newArrivals.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 6: BRAND STORY */}
-      <section className="border-t border-[#D6CBBF] bg-[#E8E0D6]">
-        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      {/* 5. STORIES FROM THE WEAVE / BRAND STORY */}
+      <section className="bg-[#F5DFD3]">
+        <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#D6CBBF]">
-                <img
-                  src="/images/brand-story.jpg"
-                  alt="Artisan hands weaving antique gold zari threads on a traditional wooden loom"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
+              <div className="border border-[#D9B8A8] bg-[#FBECE3] p-3">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3D9CB]">
+                  <img
+                    src="/images/brand-story.jpg"
+                    alt="Artisan hands weaving antique gold zari threads on a wooden pit loom"
+                    loading="lazy"
+                    className="vintage-photo h-full w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6E5250]">
-                Our Heritage
+            <div className="lg:col-span-6 text-center lg:text-left space-y-5">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-[#7A1F32]">
+                Stories from the Loom
               </p>
-              <h2 className="font-display text-3xl font-medium leading-[1.1] text-[#2C1B1A] sm:text-4xl lg:text-5xl">
+              <h2 className="font-display text-3xl font-normal leading-[1.1] text-[#7A1F32] sm:text-5xl">
                 The Beauty of Indian{' '}
-                <span className="italic font-normal leading-[1.12] pb-1 inline-block">
+                <span className="italic leading-[1.12] pb-1 inline-block">
                   Craftsmanship.
                 </span>
               </h2>
-              <p className="max-w-[56ch] text-base leading-relaxed text-[#442C2B]">
-                Rooted in Pollachi, Tamil Nadu, ANIYIZHAI brings together timeless
-                regional weaves and contemporary minimalism. Every salwar set,
-                dupatta, saree, and dress fabric is selected for tactile comfort,
-                refined zari detail, and enduring everyday grace.
+              <p className="font-heading text-base leading-[1.8] text-[#765D54] max-w-[54ch] mx-auto lg:mx-0">
+                Rooted in Pollachi, Tamil Nadu, ANIYIZHAI partners with regional
+                weavers across South and Central India to bring soulful textures,
+                delicate zari borders, and comfortable everyday drapes to your wardrobe.
               </p>
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-2 border border-[#442C2B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#442C2B] transition-colors hover:bg-[#442C2B] hover:text-[#F4EFE6]"
+                  className="inline-block border-b border-[#B18A55] py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7A1F32] transition-colors hover:border-[#7A1F32]"
                 >
-                  <span>Read Our Story</span>
-                  <ArrowRight size={15} weight="light" />
+                  Read Our Story
                 </Link>
               </div>
             </div>
@@ -304,48 +291,98 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 7: WHY SHOP WITH ANIYIZHAI */}
-      <section className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <h2 className="font-heading text-3xl font-normal text-[#2C1B1A] sm:text-4xl mb-10">
-          Why Shop with ANIYIZHAI
-        </h2>
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {WHY_PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div key={pillar.title} className="border-t border-[#D3B991] pt-5">
-                <Icon size={22} weight="light" className="text-[#442C2B]" />
-                <h3 className="mt-3 font-heading text-lg font-medium text-[#2C1B1A]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#6E5250]">
-                  {pillar.detail}
-                </p>
-              </div>
-            );
-          })}
+      {/* 6. BEST SELLERS CURATED ARCHIVE */}
+      <section className="border-t border-[#DFBFAE] bg-[#FBECE3]">
+        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <div className="mb-10 flex flex-col items-center text-center">
+            <h2 className="font-heading text-3xl font-normal text-[#7A1F32] sm:text-4xl">
+              Most Loved Weaves
+            </h2>
+            <Link
+              to="/best-sellers"
+              className="mt-3 inline-block border-b border-[#B18A55] pb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7A1F32] hover:border-[#7A1F32]"
+            >
+              Explore Best Sellers
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {bestSellers.map((product) => (
+              <Link
+                key={product.id}
+                to={`/product/${product.slug}`}
+                className="group flex items-center gap-4 border border-[#D9B8A8] bg-[#F7E2D5] p-3 transition-colors hover:border-[#7A1F32]"
+              >
+                <div className="h-32 w-24 shrink-0 overflow-hidden border border-[#DFBFAE] bg-[#F3D9CB]">
+                  <img
+                    src={product.images[0]}
+                    alt={product.name}
+                    loading="lazy"
+                    className="vintage-photo h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <p className="text-[9.5px] uppercase tracking-[0.16em] text-[#765D54]">
+                    {product.fabric}
+                  </p>
+                  <h3 className="font-heading text-lg leading-snug text-[#7A1F32] group-hover:underline">
+                    {product.name}
+                  </h3>
+                  <p className="text-sm font-semibold text-[#422B26]">
+                    {formatINR(product.sellingPrice)}
+                  </p>
+                  <span className="inline-block pt-1 text-[9px] uppercase tracking-[0.16em] text-[#7A1F32] border-b border-[#B18A55]">
+                    View Piece
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* SECTION 8: INSTAGRAM GALLERY */}
-      <section className="border-t border-[#E8E0D6] bg-[#FAF7F2]">
-        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-heading text-3xl font-normal text-[#2C1B1A] sm:text-4xl">
-                Worn & Styled
-              </h2>
-              <p className="mt-2 text-sm text-[#6E5250]">
-                Follow daily drape notes and new arrivals on {INSTAGRAM_HANDLE}.
-              </p>
-            </div>
+      {/* 7. WHY SHOP WITH ANIYIZHAI */}
+      <section className="border-t border-[#DFBFAE] bg-[#F7E2D5]">
+        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8">
+          <h2 className="mb-10 text-center font-heading text-3xl font-normal text-[#7A1F32]">
+            Why Shop with ANIYIZHAI
+          </h2>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
+            {WHY_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div key={pillar.title} className="border-t border-[#B18A55] pt-5 text-center sm:text-left">
+                  <Icon size={21} weight="light" className="mx-auto sm:mx-0 text-[#7A1F32]" />
+                  <h3 className="mt-3 font-heading text-lg font-normal text-[#7A1F32]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#765D54]">
+                    {pillar.detail}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. INSTAGRAM JOURNAL + WHATSAPP CONCIERGE STRIP */}
+      <section className="border-t border-[#DFBFAE] bg-[#F0D5C7]">
+        <div className="mx-auto max-w-[1400px] px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+          <div className="mb-10 text-center">
+            <h2 className="font-heading text-3xl font-normal text-[#7A1F32] sm:text-4xl">
+              Worn & Styled
+            </h2>
+            <p className="mt-2 font-heading text-base text-[#765D54]">
+              Explore daily drapes on {INSTAGRAM_HANDLE}
+            </p>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-[#442C2B] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#442C2B] transition-colors hover:bg-[#442C2B] hover:text-[#F4EFE6]"
+              className="mt-4 inline-flex items-center gap-2 border border-[#7A1F32] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A1F32] transition-colors hover:bg-[#7A1F32] hover:text-[#FBECE3]"
             >
-              <InstagramLogo size={17} weight="light" />
+              <InstagramLogo size={15} weight="light" />
               <span>Follow {INSTAGRAM_HANDLE}</span>
             </a>
           </div>
@@ -358,16 +395,50 @@ export function HomePage() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`View on Instagram: ${item.alt}`}
-                className="group relative aspect-[3/4] overflow-hidden bg-[#E8E0D6]"
+                className="group relative aspect-[3/4] overflow-hidden border border-[#D9B8A8] bg-[#FBECE3] p-1.5"
               >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                <div className="h-full w-full overflow-hidden">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="vintage-photo h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
               </a>
             ))}
+          </div>
+
+          {/* Direct WhatsApp Concierge Input */}
+          <div className="mt-14 mx-auto max-w-xl text-center">
+            <h3 className="font-display text-3xl font-normal text-[#7A1F32]">
+              Personal Styling Desk
+            </h3>
+            <p className="mt-2 font-heading text-sm text-[#765D54]">
+              Looking for a specific colour, fabric length, or festive drape? Message our Pollachi studio directly.
+            </p>
+            <form
+              onSubmit={handleConciergeSubmit}
+              className="mt-6 flex items-center border-b border-[#7A1F32]"
+            >
+              <label htmlFor="whatsapp-concierge-input" className="sr-only">
+                Ask for styling or fabric recommendation
+              </label>
+              <input
+                id="whatsapp-concierge-input"
+                type="text"
+                value={conciergeNote}
+                onChange={(e) => setConciergeNote(e.target.value)}
+                placeholder="e.g. Burgundy Chanderi salwar under ₹1,900..."
+                className="flex-1 bg-transparent py-3 px-2 text-sm text-[#422B26] placeholder:text-[#765D54] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="px-3 py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A1F32] hover:text-[#422B26]"
+              >
+                Send on WhatsApp
+              </button>
+            </form>
           </div>
         </div>
       </section>

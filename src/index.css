@@ -12,37 +12,75 @@
 @import "@fontsource/lato/700.css";
 
 @theme {
-  --color-ivory: #F4EFE6;
-  --color-ivory-light: #FAF7F2;
-  --color-burgundy: #442C2B;
-  --color-burgundy-deep: #2C1B1A;
-  --color-burgundy-muted: #6E5250;
-  --color-gold: #D3B991;
-  --color-gold-deep: #B5976A;
-  --color-sand: #E8E0D6;
-  --color-sand-dark: #D6CBBF;
+  /* Vintage Peach-Parchment & Deep Wine Heritage Palette */
+  --color-ivory: #F7E2D5;
+  --color-ivory-light: #FBECE3;
+  --color-peach-recessed: #F3D9CB;
+  --color-peach-story: #F5DFD3;
+  --color-peach-blush: #F0D5C7;
+  --color-burgundy: #7A1F32;
+  --color-burgundy-deep: #641829;
+  --color-burgundy-muted: #765D54;
+  --color-ink: #422B26;
+  --color-gold: #B18A55;
+  --color-gold-deep: #967242;
+  --color-sand: #F3D9CB;
+  --color-sand-dark: #D9B8A8;
+  --color-line: #DFBFAE;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-heading: "Playfair Display", Georgia, serif;
-  --font-sans: "Lato", system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Lato", "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F4EFE6;
-    color: #442C2B;
-    font-family: "Lato", system-ui, -apple-system, sans-serif;
+    background-color: #F7E2D5;
+    color: #422B26;
+    font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
   }
 
   body {
     overflow-x: hidden;
+    background-color: #F7E2D5;
+    color: #422B26;
   }
 
-  /* Clear focus ring for keyboard navigation */
   :focus-visible {
-    outline: 2px solid #442C2B;
+    outline: 2px solid #7A1F32;
     outline-offset: 2px;
+  }
+}
+
+/* Vintage warm editorial photo grading */
+.vintage-photo {
+  filter: sepia(0.14) contrast(1.03) saturate(0.93) brightness(0.99);
+}
+
+/* Smooth announcement marquee */
+@keyframes aniyizhai-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: aniyizhai-marquee 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
   }
 }
 
@@ -53,13 +91,13 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4EFE6;
+  background: #F7E2D5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D3B991;
+  background: #B18A55;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #442C2B;
+  background: #7A1F32;
 }

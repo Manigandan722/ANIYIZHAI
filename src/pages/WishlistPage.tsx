@@ -13,28 +13,28 @@ export function WishlistPage() {
     <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Wishlist' }]} />
 
-      <div className="mt-6 border-b border-[#E8E0D6] pb-6">
-        <h1 className="font-display text-4xl font-medium text-[#2C1B1A] sm:text-5xl">
+      <div className="mt-6 border-b border-[#F3D9CB] pb-6">
+        <h1 className="font-display text-4xl font-medium text-[#422B26] sm:text-5xl">
           Saved Wishlist
         </h1>
-        <p className="mt-2 text-sm text-[#6E5250]">
+        <p className="mt-2 text-sm text-[#765D54]">
           {savedProducts.length}{' '}
           {savedProducts.length === 1 ? 'piece saved' : 'pieces saved'} on this device.
         </p>
       </div>
 
       {savedProducts.length === 0 ? (
-        <div className="mt-10 border border-[#E8E0D6] bg-[#FAF7F2] px-6 py-20 text-center">
-          <Heart size={42} weight="light" className="mx-auto text-[#D3B991]" />
-          <h2 className="mt-4 font-heading text-2xl text-[#2C1B1A]">
+        <div className="mt-10 border border-[#F3D9CB] bg-[#FBECE3] px-6 py-20 text-center">
+          <Heart size={42} weight="light" className="mx-auto text-[#B18A55]" />
+          <h2 className="mt-4 font-heading text-2xl text-[#422B26]">
             No saved pieces yet
           </h2>
-          <p className="mt-2 text-sm text-[#6E5250]">
+          <p className="mt-2 text-sm text-[#765D54]">
             Tap the heart icon on any saree, dupatta, salwar set, or fabric to save it here.
           </p>
           <Link
             to="/collections"
-            className="mt-7 inline-block bg-[#442C2B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#F4EFE6] hover:bg-[#2C1B1A]"
+            className="mt-7 inline-block bg-[#7A1F32] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#F7E2D5] hover:bg-[#422B26]"
           >
             Browse Collections
           </Link>

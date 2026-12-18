@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { ScrollToTop } from './components/ScrollToTop';
 import { SearchModal } from './components/SearchModal';
 import { ToastBanner } from './components/ToastBanner';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { StoreProvider } from './context/StoreContext';
 import { AboutPage } from './pages/AboutPage';
 import { CartPage } from './pages/CartPage';
@@ -26,7 +27,7 @@ export function App() {
       <StoreProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <div className="flex min-h-[100dvh] flex-col bg-[#F4EFE6] text-[#442C2B]">
+          <div className="flex min-h-[100dvh] flex-col bg-[#F7E2D5] text-[#422B26]">
             <Navbar />
             <main className="flex-1">
               <Routes>
@@ -53,6 +54,7 @@ export function App() {
             <CartDrawer />
             <SearchModal />
             <ToastBanner />
+            <WhatsAppFloat />
           </div>
         </BrowserRouter>
       </StoreProvider>
