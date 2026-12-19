@@ -107,7 +107,7 @@ function ProductDetailContent({ slug }: { slug?: string }) {
                       : 'border-[#F3D9CB] opacity-75 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt="" className="vintage-photo h-full w-full object-cover" />
+                  <img src={img} alt="" className="vintage-photo h-full w-full object-cover object-top" />
                 </button>
               ))}
             </div>
@@ -116,7 +116,7 @@ function ProductDetailContent({ slug }: { slug?: string }) {
               <img
                 src={product.images[activeImage] ?? product.images[0]}
                 alt={product.name}
-                className="vintage-photo h-full w-full object-cover"
+                className="vintage-photo h-full w-full object-cover object-top"
               />
             </div>
           </div>

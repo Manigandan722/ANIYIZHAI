@@ -24,7 +24,7 @@ const HERO_SLIDES = [
   {
     image: '/images/about-atelier.jpg',
     alt: 'Sunlit ANIYIZHAI handloom studio interior in Pollachi',
-    position: 'object-center',
+    position: 'object-[center_22%]',
   },
 ];
 
@@ -203,7 +203,7 @@ export function HomePage() {
                   src={category.image}
                   alt={category.name}
                   loading="lazy"
-                  className="vintage-photo absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  className="vintage-photo absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div
                   aria-hidden="true"
@@ -318,7 +318,7 @@ export function HomePage() {
                     src={product.images[0]}
                     alt={product.name}
                     loading="lazy"
-                    className="vintage-photo h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="vintage-photo h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
@@ -402,7 +402,7 @@ export function HomePage() {
                     src={item.src}
                     alt={item.alt}
                     loading="lazy"
-                    className="vintage-photo h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="vintage-photo h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
               </a>

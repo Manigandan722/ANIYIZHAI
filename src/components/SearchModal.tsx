@@ -121,7 +121,7 @@ export function SearchModal() {
                         <img
                           src={product.images[0]}
                           alt={product.name}
-                          className="vintage-photo h-16 w-12 shrink-0 object-cover"
+                          className="vintage-photo h-16 w-12 shrink-0 object-cover object-top"
                         />
                         <div className="min-w-0">
                           <p className="truncate font-heading text-sm text-[#422B26]">

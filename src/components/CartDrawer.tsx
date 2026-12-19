@@ -124,7 +124,7 @@ export function CartDrawer() {
                         <img
                           src={product.images[0]}
                           alt={product.name}
-                          className="vintage-photo h-full w-full object-cover"
+                          className="vintage-photo h-full w-full object-cover object-top"
                         />
                       </Link>
                       <div className="flex flex-1 flex-col justify-between">

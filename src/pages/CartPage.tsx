@@ -63,7 +63,7 @@ export function CartPage() {
                     <img
                       src={product.images[0]}
                       alt={product.name}
-                      className="vintage-photo h-full w-full object-cover"
+                      className="vintage-photo h-full w-full object-cover object-top"
                     />
                   </Link>
 

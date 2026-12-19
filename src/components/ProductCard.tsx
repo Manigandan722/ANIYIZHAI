@@ -25,7 +25,7 @@ export function ProductCard({ product }: ProductCardProps) {
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
-            className="vintage-photo h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            className="vintage-photo h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
           />
         </Link>
 

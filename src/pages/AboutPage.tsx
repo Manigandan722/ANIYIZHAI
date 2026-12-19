@@ -46,7 +46,7 @@ export function AboutPage() {
             <img
               src="/images/about-atelier.jpg"
               alt="ANIYIZHAI sunlit textile studio in Pollachi"
-              className="vintage-photo h-full w-full object-cover"
+              className="vintage-photo h-full w-full object-cover object-top"
             />
           </div>
         </div>

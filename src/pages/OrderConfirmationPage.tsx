@@ -81,7 +81,7 @@ export function OrderConfirmationPage() {
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="vintage-photo h-14 w-11 object-cover bg-[#F3D9CB]"
+                    className="vintage-photo h-14 w-11 object-cover object-top bg-[#F3D9CB]"
                   />
                   <div>
                     <p className="font-heading text-[#422B26]">{item.name}</p>
