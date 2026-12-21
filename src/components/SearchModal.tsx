@@ -53,14 +53,14 @@ export function SearchModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeModal}
-            className="fixed inset-0 bg-[#422B26]/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#4B3A35]/45 backdrop-blur-[2px]"
           />
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 mx-auto w-full border-b border-[#F3D9CB] bg-[#FBECE3] px-4 py-8 sm:px-6 lg:px-8"
+            className="relative z-10 mx-auto w-full border-b border-[#EAD2C1] bg-[#F9EFE7] px-4 py-8 sm:px-6 lg:px-8"
           >
             <div className="mx-auto max-w-4xl">
               <div className="flex items-center justify-between mb-5">
@@ -71,7 +71,7 @@ export function SearchModal() {
                   type="button"
                   onClick={closeModal}
                   aria-label="Close search"
-                  className="p-1.5 text-[#7A1F32] hover:text-[#422B26]"
+                  className="p-1.5 text-[#76263A] hover:text-[#4B3A35]"
                 >
                   <X size={20} weight="light" />
                 </button>
@@ -90,11 +90,11 @@ export function SearchModal() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Chanderi salwar, Banarasi dupatta, Chettinad saree, Ajrakh..."
                   aria-label="Search products"
-                  className="w-full border border-[#DFBFAE] bg-[#F7E2D5] py-3.5 pl-12 pr-28 text-sm text-[#422B26] placeholder:text-[#765D54]/80 focus:border-[#7A1F32] focus:outline-none"
+                  className="w-full border border-[#DFC3B1] bg-[#F2E0D2] py-3.5 pl-12 pr-28 text-sm text-[#4B3A35] placeholder:text-[#765D54]/80 focus:border-[#76263A] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 bg-[#7A1F32] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F7E2D5] hover:bg-[#422B26]"
+                  className="absolute right-2 bg-[#76263A] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#F2E0D2] hover:bg-[#4B3A35]"
                 >
                   Search
                 </button>
@@ -116,7 +116,7 @@ export function SearchModal() {
                         key={product.id}
                         to={`/product/${product.slug}`}
                         onClick={closeModal}
-                        className="flex items-center gap-3 border border-[#F3D9CB] bg-[#F7E2D5]/60 p-2.5 transition-colors hover:border-[#7A1F32]"
+                        className="flex items-center gap-3 border border-[#EAD2C1] bg-[#F2E0D2]/60 p-2.5 transition-colors hover:border-[#76263A]"
                       >
                         <img
                           src={product.images[0]}
@@ -124,11 +124,11 @@ export function SearchModal() {
                           className="vintage-photo h-16 w-12 shrink-0 object-cover object-top"
                         />
                         <div className="min-w-0">
-                          <p className="truncate font-heading text-sm text-[#422B26]">
+                          <p className="truncate font-heading text-sm text-[#4B3A35]">
                             {product.name}
                           </p>
                           <p className="text-xs text-[#765D54]">{product.fabric}</p>
-                          <p className="mt-0.5 text-xs font-semibold text-[#422B26]">
+                          <p className="mt-0.5 text-xs font-semibold text-[#4B3A35]">
                             {formatINR(product.sellingPrice)}
                           </p>
                         </div>
@@ -142,7 +142,7 @@ export function SearchModal() {
                     <button
                       type="button"
                       onClick={handleSubmit}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#7A1F32] hover:text-[#422B26]"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#76263A] hover:text-[#4B3A35]"
                     >
                       <span>View all results</span>
                       <ArrowRight size={14} weight="light" />

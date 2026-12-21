@@ -192,8 +192,8 @@ function CollectionContent({
 
   const FilterPanel = (
     <div className="space-y-7">
-      <div className="flex items-center justify-between border-b border-[#F3D9CB] pb-3">
-        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#422B26]">
+      <div className="flex items-center justify-between border-b border-[#EAD2C1] pb-3">
+        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#4B3A35]">
           <Funnel size={15} weight="light" />
           Filters
         </span>
@@ -201,7 +201,7 @@ function CollectionContent({
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs text-[#765D54] underline underline-offset-2 hover:text-[#422B26]"
+            className="text-xs text-[#765D54] underline underline-offset-2 hover:text-[#4B3A35]"
           >
             Clear ({activeFilterCount})
           </button>
@@ -210,7 +210,7 @@ function CollectionContent({
 
       {/* Price */}
       <div>
-        <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26]">
+        <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-[#4B3A35]">
           <span>Max Price</span>
           <span>Up to ₹{maxPrice.toLocaleString('en-IN')}</span>
         </div>
@@ -225,7 +225,7 @@ function CollectionContent({
             setPage(1);
           }}
           aria-label="Maximum price filter"
-          className="mt-3 w-full accent-[#7A1F32]"
+          className="mt-3 w-full accent-[#76263A]"
         />
         <div className="mt-1 flex justify-between text-[11px] text-[#765D54]">
           <span>₹600</span>
@@ -236,17 +236,17 @@ function CollectionContent({
       {/* Category (when viewing All / New / Best / Search) */}
       {mode !== 'category' && (
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26] mb-3">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B3A35] mb-3">
             Category
           </h3>
           <div className="space-y-2">
             {CATEGORIES.map((cat) => (
-              <label key={cat.slug} className="flex items-center gap-2.5 text-sm text-[#7A1F32] cursor-pointer">
+              <label key={cat.slug} className="flex items-center gap-2.5 text-sm text-[#76263A] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selectedCategories.includes(cat.slug)}
                   onChange={() => toggleValue(cat.slug, selectedCategories, setSelectedCategories)}
-                  className="h-4 w-4 accent-[#7A1F32]"
+                  className="h-4 w-4 accent-[#76263A]"
                 />
                 <span>{cat.shortName}</span>
               </label>
@@ -257,17 +257,17 @@ function CollectionContent({
 
       {/* Colour */}
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26] mb-3">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B3A35] mb-3">
           Colour
         </h3>
         <div className="space-y-2">
           {filterOptions.colours.map((colour) => (
-            <label key={colour} className="flex items-center gap-2.5 text-sm text-[#7A1F32] cursor-pointer">
+            <label key={colour} className="flex items-center gap-2.5 text-sm text-[#76263A] cursor-pointer">
               <input
                 type="checkbox"
                 checked={selectedColours.includes(colour)}
                 onChange={() => toggleValue(colour, selectedColours, setSelectedColours)}
-                className="h-4 w-4 accent-[#7A1F32]"
+                className="h-4 w-4 accent-[#76263A]"
               />
               <span>{colour}</span>
             </label>
@@ -277,17 +277,17 @@ function CollectionContent({
 
       {/* Fabric */}
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26] mb-3">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B3A35] mb-3">
           Fabric
         </h3>
         <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
           {filterOptions.fabrics.map((fabric) => (
-            <label key={fabric} className="flex items-center gap-2.5 text-sm text-[#7A1F32] cursor-pointer">
+            <label key={fabric} className="flex items-center gap-2.5 text-sm text-[#76263A] cursor-pointer">
               <input
                 type="checkbox"
                 checked={selectedFabrics.includes(fabric)}
                 onChange={() => toggleValue(fabric, selectedFabrics, setSelectedFabrics)}
-                className="h-4 w-4 accent-[#7A1F32]"
+                className="h-4 w-4 accent-[#76263A]"
               />
               <span>{fabric}</span>
             </label>
@@ -297,17 +297,17 @@ function CollectionContent({
 
       {/* Pattern */}
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#422B26] mb-3">
+        <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B3A35] mb-3">
           Pattern
         </h3>
         <div className="space-y-2 max-h-44 overflow-y-auto pr-1">
           {filterOptions.patterns.map((pattern) => (
-            <label key={pattern} className="flex items-center gap-2.5 text-sm text-[#7A1F32] cursor-pointer">
+            <label key={pattern} className="flex items-center gap-2.5 text-sm text-[#76263A] cursor-pointer">
               <input
                 type="checkbox"
                 checked={selectedPatterns.includes(pattern)}
                 onChange={() => toggleValue(pattern, selectedPatterns, setSelectedPatterns)}
-                className="h-4 w-4 accent-[#7A1F32]"
+                className="h-4 w-4 accent-[#76263A]"
               />
               <span>{pattern}</span>
             </label>
@@ -316,8 +316,8 @@ function CollectionContent({
       </div>
 
       {/* Availability */}
-      <div className="border-t border-[#F3D9CB] pt-4">
-        <label className="flex items-center gap-2.5 text-sm text-[#422B26] cursor-pointer font-medium">
+      <div className="border-t border-[#EAD2C1] pt-4">
+        <label className="flex items-center gap-2.5 text-sm text-[#4B3A35] cursor-pointer font-medium">
           <input
             type="checkbox"
             checked={inStockOnly}
@@ -325,7 +325,7 @@ function CollectionContent({
               setInStockOnly(e.target.checked);
               setPage(1);
             }}
-            className="h-4 w-4 accent-[#7A1F32]"
+            className="h-4 w-4 accent-[#76263A]"
           />
           <span>In Stock Only</span>
         </label>
@@ -343,8 +343,8 @@ function CollectionContent({
       />
 
       {/* Category / Listing Header */}
-      <div className="mt-6 border-b border-[#F3D9CB] pb-8">
-        <h1 className="font-display text-4xl font-medium text-[#422B26] sm:text-5xl">
+      <div className="mt-6 border-b border-[#EAD2C1] pb-8">
+        <h1 className="font-display text-4xl font-medium text-[#4B3A35] sm:text-5xl">
           {heading}
         </h1>
         <p className="mt-3 max-w-[65ch] text-base text-[#765D54] leading-relaxed">
@@ -358,13 +358,13 @@ function CollectionContent({
           <button
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex items-center gap-2 border border-[#DFBFAE] bg-[#FBECE3] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#7A1F32] lg:hidden"
+            className="inline-flex items-center gap-2 border border-[#DFC3B1] bg-[#F9EFE7] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#76263A] lg:hidden"
           >
             <SlidersHorizontal size={15} weight="light" />
             <span>Filters {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}</span>
           </button>
           <p className="text-sm text-[#765D54]">
-            Showing <span className="font-semibold text-[#422B26]">{filteredProducts.length}</span>{' '}
+            Showing <span className="font-semibold text-[#4B3A35]">{filteredProducts.length}</span>{' '}
             {filteredProducts.length === 1 ? 'piece' : 'pieces'}
           </p>
         </div>
@@ -377,7 +377,7 @@ function CollectionContent({
             id="sort-select"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="border border-[#DFBFAE] bg-[#FBECE3] px-3.5 py-2 text-xs font-semibold text-[#422B26] focus:border-[#7A1F32] focus:outline-none"
+            className="border border-[#DFC3B1] bg-[#F9EFE7] px-3.5 py-2 text-xs font-semibold text-[#4B3A35] focus:border-[#76263A] focus:outline-none"
           >
             <option value="recommended">Recommended</option>
             <option value="new-arrivals">New Arrivals</option>
@@ -394,8 +394,8 @@ function CollectionContent({
 
         <div className="lg:col-span-9">
           {paginatedProducts.length === 0 ? (
-            <div className="border border-[#F3D9CB] bg-[#FBECE3] px-6 py-16 text-center">
-              <h2 className="font-heading text-2xl text-[#422B26]">
+            <div className="border border-[#EAD2C1] bg-[#F9EFE7] px-6 py-16 text-center">
+              <h2 className="font-heading text-2xl text-[#4B3A35]">
                 No pieces match your current filters
               </h2>
               <p className="mt-2 text-sm text-[#765D54]">
@@ -404,27 +404,29 @@ function CollectionContent({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-6 bg-[#7A1F32] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F7E2D5] hover:bg-[#422B26]"
+                className="mt-6 bg-[#76263A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2E0D2] hover:bg-[#4B3A35]"
               >
                 Reset All Filters
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-              {paginatedProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
+              {paginatedProducts.map((product, idx) => (
+                <div key={product.id} data-aos="fade-up" data-aos-delay={(idx % 3) * 80}>
+                  <ProductCard product={product} />
+                </div>
               ))}
             </div>
           )}
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="mt-12 flex items-center justify-center gap-2 border-t border-[#F3D9CB] pt-8">
+            <div className="mt-12 flex items-center justify-center gap-2 border-t border-[#EAD2C1] pt-8">
               <button
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="border border-[#DFBFAE] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#7A1F32] disabled:opacity-40 hover:border-[#7A1F32]"
+                className="border border-[#DFC3B1] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#76263A] disabled:opacity-40 hover:border-[#76263A]"
               >
                 Previous
               </button>
@@ -435,8 +437,8 @@ function CollectionContent({
                   onClick={() => setPage(num)}
                   className={`h-9 w-9 text-xs font-semibold transition-colors ${
                     num === safePage
-                      ? 'bg-[#7A1F32] text-[#F7E2D5]'
-                      : 'border border-[#DFBFAE] text-[#7A1F32] hover:border-[#7A1F32]'
+                      ? 'bg-[#76263A] text-[#F2E0D2]'
+                      : 'border border-[#DFC3B1] text-[#76263A] hover:border-[#76263A]'
                   }`}
                 >
                   {num}
@@ -446,7 +448,7 @@ function CollectionContent({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="border border-[#DFBFAE] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#7A1F32] disabled:opacity-40 hover:border-[#7A1F32]"
+                className="border border-[#DFC3B1] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#76263A] disabled:opacity-40 hover:border-[#76263A]"
               >
                 Next
               </button>
@@ -460,16 +462,16 @@ function CollectionContent({
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
             onClick={() => setMobileFiltersOpen(false)}
-            className="fixed inset-0 bg-[#422B26]/45"
+            className="fixed inset-0 bg-[#4B3A35]/45"
           />
-          <div className="fixed inset-y-0 left-0 z-10 flex w-[85%] max-w-sm flex-col bg-[#F7E2D5] p-6 overflow-y-auto shadow-2xl">
+          <div className="fixed inset-y-0 left-0 z-10 flex w-[85%] max-w-sm flex-col bg-[#F2E0D2] p-6 overflow-y-auto shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
-              <span className="font-heading text-lg text-[#422B26]">Refine Collection</span>
+              <span className="font-heading text-lg text-[#4B3A35]">Refine Collection</span>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="p-1.5 text-[#7A1F32]"
+                className="p-1.5 text-[#76263A]"
               >
                 <X size={20} weight="light" />
               </button>
@@ -478,7 +480,7 @@ function CollectionContent({
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-6 w-full bg-[#7A1F32] py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F7E2D5]"
+              className="mt-6 w-full bg-[#76263A] py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2E0D2]"
             >
               Show {filteredProducts.length} Pieces
             </button>

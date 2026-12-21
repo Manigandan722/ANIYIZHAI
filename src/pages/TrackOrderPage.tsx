@@ -39,8 +39,8 @@ export function TrackOrderPage() {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Track Order' }]} />
 
-      <div className="mt-6 border-b border-[#F3D9CB] pb-6">
-        <h1 className="font-display text-4xl font-medium text-[#422B26] sm:text-5xl">
+      <div className="mt-6 border-b border-[#EAD2C1] pb-6">
+        <h1 className="font-display text-4xl font-medium text-[#4B3A35] sm:text-5xl">
           Track Your Order
         </h1>
         <p className="mt-2 text-sm text-[#765D54]">
@@ -59,31 +59,31 @@ export function TrackOrderPage() {
             value={lookupId}
             onChange={(e) => setLookupId(e.target.value)}
             placeholder="Enter your Order ID (e.g. ANZ-2026-1042)"
-            className="w-full border border-[#DFBFAE] bg-[#FBECE3] px-4 py-3 text-sm text-[#422B26] placeholder:text-[#765D54]/75 focus:border-[#7A1F32] focus:outline-none"
+            className="w-full border border-[#DFC3B1] bg-[#F9EFE7] px-4 py-3 text-sm text-[#4B3A35] placeholder:text-[#765D54]/75 focus:border-[#76263A] focus:outline-none"
           />
         </div>
         <button
           type="submit"
-          className="bg-[#7A1F32] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#F7E2D5] hover:bg-[#422B26]"
+          className="bg-[#76263A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#F2E0D2] hover:bg-[#4B3A35]"
         >
           Check Status
         </button>
       </form>
 
       {activeOrder ? (
-        <div className="mt-8 border border-[#F3D9CB] bg-[#FBECE3] p-6 sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F3D9CB] pb-4">
+        <div className="mt-8 border border-[#EAD2C1] bg-[#F9EFE7] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EAD2C1] pb-4">
             <div>
               <p className="text-xs uppercase tracking-[0.14em] text-[#765D54]">
                 Order ID
               </p>
-              <p className="font-heading text-2xl text-[#422B26]">{activeOrder.orderId}</p>
+              <p className="font-heading text-2xl text-[#4B3A35]">{activeOrder.orderId}</p>
             </div>
             <div className="text-right">
               <p className="text-xs uppercase tracking-[0.14em] text-[#765D54]">
                 Order Total
               </p>
-              <p className="text-lg font-semibold text-[#422B26]">
+              <p className="text-lg font-semibold text-[#4B3A35]">
                 {formatINR(activeOrder.total)}
               </p>
             </div>
@@ -96,16 +96,16 @@ export function TrackOrderPage() {
                 <div
                   key={step}
                   className={`border-t-2 pt-3 ${
-                    reached ? 'border-[#7A1F32]' : 'border-[#DFBFAE]'
+                    reached ? 'border-[#76263A]' : 'border-[#DFC3B1]'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#422B26]">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#4B3A35]">
                     <CheckCircle
                       size={15}
                       weight={reached ? 'fill' : 'light'}
-                      className={reached ? 'text-[#7A1F32]' : 'text-[#DFBFAE]'}
+                      className={reached ? 'text-[#76263A]' : 'text-[#DFC3B1]'}
                     />
-                    <span className={reached ? 'text-[#422B26]' : 'text-[#765D54]'}>
+                    <span className={reached ? 'text-[#4B3A35]' : 'text-[#765D54]'}>
                       {step}
                     </span>
                   </div>
@@ -114,7 +114,7 @@ export function TrackOrderPage() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F3D9CB] pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#EAD2C1] pt-5">
             <p className="text-xs text-[#765D54]">
               Tracking numbers are shared on WhatsApp within 48 hours of payment verification.
             </p>
@@ -124,7 +124,7 @@ export function TrackOrderPage() {
               )}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#7A1F32] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F7E2D5] hover:bg-[#422B26]"
+              className="inline-flex items-center gap-2 bg-[#76263A] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2E0D2] hover:bg-[#4B3A35]"
             >
               <WhatsappLogo size={16} weight="light" />
               <span>Ask Update on WhatsApp</span>
@@ -132,9 +132,9 @@ export function TrackOrderPage() {
           </div>
         </div>
       ) : (
-        <div className="mt-8 border border-[#F3D9CB] bg-[#FBECE3] p-8 text-center space-y-4">
+        <div className="mt-8 border border-[#EAD2C1] bg-[#F9EFE7] p-8 text-center space-y-4">
           <Package size={36} weight="light" className="mx-auto text-[#B18A55]" />
-          <h2 className="font-heading text-xl text-[#422B26]">
+          <h2 className="font-heading text-xl text-[#4B3A35]">
             {selectedId
               ? `No local record found for "${selectedId}"`
               : 'Request Your Tracking Link via WhatsApp'}
@@ -151,14 +151,14 @@ export function TrackOrderPage() {
               )}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#7A1F32] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F7E2D5]"
+              className="inline-flex items-center gap-2 bg-[#76263A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2E0D2]"
             >
               <WhatsappLogo size={17} weight="light" />
               <span>Track via WhatsApp</span>
             </a>
             <Link
               to="/collections"
-              className="border border-[#7A1F32] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#7A1F32]"
+              className="border border-[#76263A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#76263A]"
             >
               Browse Collections
             </Link>
@@ -168,7 +168,7 @@ export function TrackOrderPage() {
 
       {orders.length > 0 && (
         <div className="mt-10">
-          <h2 className="font-heading text-lg text-[#422B26] mb-3">
+          <h2 className="font-heading text-lg text-[#4B3A35] mb-3">
             Orders Saved on This Device
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -180,16 +180,16 @@ export function TrackOrderPage() {
                   setSelectedId(order.orderId);
                   setLookupId(order.orderId);
                 }}
-                className="flex items-center justify-between border border-[#F3D9CB] bg-[#FBECE3] p-4 text-left hover:border-[#7A1F32]"
+                className="flex items-center justify-between border border-[#EAD2C1] bg-[#F9EFE7] p-4 text-left hover:border-[#76263A]"
               >
                 <div>
-                  <p className="font-semibold text-sm text-[#422B26]">{order.orderId}</p>
+                  <p className="font-semibold text-sm text-[#4B3A35]">{order.orderId}</p>
                   <p className="text-xs text-[#765D54]">
                     {order.items.length} {order.items.length === 1 ? 'item' : 'items'} |{' '}
                     {order.status}
                   </p>
                 </div>
-                <span className="text-sm font-semibold text-[#422B26]">
+                <span className="text-sm font-semibold text-[#4B3A35]">
                   {formatINR(order.total)}
                 </span>
               </button>

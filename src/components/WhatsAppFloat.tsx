@@ -8,7 +8,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noreferrer"
       aria-label="Order or chat with ANIYIZHAI on WhatsApp"
-      className="fixed right-5 bottom-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#7A1F32] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FBECE3] shadow-[0_4px_18px_rgba(61,23,28,0.28)] transition-transform hover:bg-[#641829] hover:-translate-y-0.5 active:scale-95"
+      className="fixed right-5 bottom-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#76263A] px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F9EFE7] shadow-[0_4px_18px_rgba(61,23,28,0.28)] transition-transform hover:bg-[#5E1B2C] hover:-translate-y-0.5 active:scale-95"
     >
       <WhatsappLogo size={17} weight="light" />
       <span className="hidden sm:inline">WhatsApp Studio</span>

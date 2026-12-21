@@ -29,11 +29,11 @@ export function Breadcrumb({ items }: { items: CrumbItem[] }) {
           <span key={item.label} className="inline-flex items-center gap-1.5">
             {idx > 0 && <CaretRight size={11} weight="bold" className="text-[#B18A55]" />}
             {item.to && idx < items.length - 1 ? (
-              <Link to={item.to} className="hover:text-[#7A1F32] transition-colors">
+              <Link to={item.to} className="hover:text-[#76263A] transition-colors">
                 {item.label}
               </Link>
             ) : (
-              <span className="font-semibold text-[#7A1F32]">{item.label}</span>
+              <span className="font-semibold text-[#76263A]">{item.label}</span>
             )}
           </span>
         ))}

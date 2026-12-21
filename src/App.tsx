@@ -1,4 +1,6 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import AOS from 'aos';
 import { MotionConfig } from 'motion/react';
 import { CartDrawer } from './components/CartDrawer';
 import { Footer } from './components/Footer';
@@ -21,15 +23,40 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
 import { WishlistPage } from './pages/WishlistPage';
 
+function AosSync() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    AOS.init({
+      duration: 750,
+      easing: 'ease-out-cubic',
+      once: true,
+      mirror: false,
+      offset: 40,
+      disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    });
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      AOS.refresh();
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+
+  return null;
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <StoreProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <div className="flex min-h-[100dvh] flex-col bg-[#F7E2D5] text-[#422B26]">
+          <AosSync />
+          <div className="flex min-h-[100dvh] flex-col bg-[#F2E0D2] text-[#4B3A35]">
             <Navbar />
-            <main className="flex-1">
+            <main className="flex-1 overflow-x-clip">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/collections" element={<CollectionPage mode="all" />} />

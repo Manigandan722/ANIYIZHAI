@@ -38,7 +38,7 @@ export function CartDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={() => setIsCartOpen(false)}
-            className="fixed inset-0 bg-[#422B26]/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#4B3A35]/45 backdrop-blur-[2px]"
           />
 
           <motion.aside
@@ -47,13 +47,13 @@ export function CartDrawer() {
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             aria-label="Shopping bag"
-            className="fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-[#FBECE3] border-l border-[#F3D9CB] shadow-2xl"
+            className="fixed inset-y-0 right-0 flex w-full max-w-md flex-col bg-[#F9EFE7] border-l border-[#EAD2C1] shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#F3D9CB] px-6 py-5">
+            <div className="flex items-center justify-between border-b border-[#EAD2C1] px-6 py-5">
               <div className="flex items-center gap-2.5">
-                <ShoppingBag size={20} weight="light" className="text-[#7A1F32]" />
-                <h2 className="font-heading text-lg font-medium text-[#422B26]">
+                <ShoppingBag size={20} weight="light" className="text-[#76263A]" />
+                <h2 className="font-heading text-lg font-medium text-[#4B3A35]">
                   Shopping Bag ({detailedItems.reduce((s, i) => s + i.quantity, 0)})
                 </h2>
               </div>
@@ -61,7 +61,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={() => setIsCartOpen(false)}
                 aria-label="Close shopping bag"
-                className="p-1.5 text-[#7A1F32] hover:text-[#422B26] active:scale-95"
+                className="p-1.5 text-[#76263A] hover:text-[#4B3A35] active:scale-95"
               >
                 <X size={20} weight="light" />
               </button>
@@ -69,23 +69,23 @@ export function CartDrawer() {
 
             {/* Free shipping indicator */}
             {detailedItems.length > 0 && (
-              <div className="border-b border-[#F3D9CB] bg-[#F7E2D5] px-6 py-3 text-xs text-[#7A1F32]">
+              <div className="border-b border-[#EAD2C1] bg-[#F2E0D2] px-6 py-3 text-xs text-[#76263A]">
                 {freeShippingRemaining === 0 ? (
-                  <p className="font-semibold text-[#422B26]">
+                  <p className="font-semibold text-[#4B3A35]">
                     Your order qualifies for complimentary pan-India shipping.
                   </p>
                 ) : (
                   <p>
                     Add{' '}
-                    <span className="font-semibold text-[#422B26]">
+                    <span className="font-semibold text-[#4B3A35]">
                       {formatINR(freeShippingRemaining)}
                     </span>{' '}
                     more for complimentary pan-India shipping.
                   </p>
                 )}
-                <div className="mt-2 h-1 w-full bg-[#F3D9CB]">
+                <div className="mt-2 h-1 w-full bg-[#EAD2C1]">
                   <div
-                    className="h-full bg-[#7A1F32] transition-all duration-300"
+                    className="h-full bg-[#76263A] transition-all duration-300"
                     style={{ width: `${Math.min(100, (subtotal / 1499) * 100)}%` }}
                   />
                 </div>
@@ -97,7 +97,7 @@ export function CartDrawer() {
               {detailedItems.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center py-12">
                   <ShoppingBag size={40} weight="light" className="text-[#B18A55]" />
-                  <h3 className="mt-4 font-heading text-xl text-[#422B26]">
+                  <h3 className="mt-4 font-heading text-xl text-[#4B3A35]">
                     Your bag is empty
                   </h3>
                   <p className="mt-2 max-w-xs text-sm text-[#765D54]">
@@ -107,19 +107,19 @@ export function CartDrawer() {
                   <Link
                     to="/collections/salwar-materials"
                     onClick={() => setIsCartOpen(false)}
-                    className="mt-6 bg-[#7A1F32] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F7E2D5] transition-colors hover:bg-[#422B26]"
+                    className="mt-6 bg-[#76263A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F2E0D2] transition-colors hover:bg-[#4B3A35]"
                   >
                     Explore Collection
                   </Link>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#F3D9CB]">
+                <ul className="divide-y divide-[#EAD2C1]">
                   {detailedItems.map(({ product, quantity }) => (
                     <li key={product.id} className="flex gap-4 py-4 first:pt-0">
                       <Link
                         to={`/product/${product.slug}`}
                         onClick={() => setIsCartOpen(false)}
-                        className="h-24 w-20 shrink-0 overflow-hidden bg-[#F3D9CB]"
+                        className="h-24 w-20 shrink-0 overflow-hidden bg-[#EAD2C1]"
                       >
                         <img
                           src={product.images[0]}
@@ -133,7 +133,7 @@ export function CartDrawer() {
                             <Link
                               to={`/product/${product.slug}`}
                               onClick={() => setIsCartOpen(false)}
-                              className="font-heading text-sm font-medium text-[#422B26] hover:underline"
+                              className="font-heading text-sm font-medium text-[#4B3A35] hover:underline"
                             >
                               {product.name}
                             </Link>
@@ -145,35 +145,35 @@ export function CartDrawer() {
                             type="button"
                             onClick={() => removeFromCart(product.id)}
                             aria-label={`Remove ${product.name}`}
-                            className="p-1 text-[#765D54] hover:text-[#422B26]"
+                            className="p-1 text-[#765D54] hover:text-[#4B3A35]"
                           >
                             <Trash size={16} weight="light" />
                           </button>
                         </div>
 
                         <div className="mt-3 flex items-center justify-between">
-                          <div className="inline-flex items-center border border-[#DFBFAE] bg-[#F7E2D5]">
+                          <div className="inline-flex items-center border border-[#DFC3B1] bg-[#F2E0D2]">
                             <button
                               type="button"
                               onClick={() => updateCartQuantity(product.id, quantity - 1)}
                               aria-label="Decrease quantity"
-                              className="px-2.5 py-1.5 text-[#7A1F32] hover:bg-[#F3D9CB]"
+                              className="px-2.5 py-1.5 text-[#76263A] hover:bg-[#EAD2C1]"
                             >
                               <Minus size={12} weight="bold" />
                             </button>
-                            <span className="min-w-[28px] text-center text-xs font-semibold text-[#422B26]">
+                            <span className="min-w-[28px] text-center text-xs font-semibold text-[#4B3A35]">
                               {quantity}
                             </span>
                             <button
                               type="button"
                               onClick={() => updateCartQuantity(product.id, quantity + 1)}
                               aria-label="Increase quantity"
-                              className="px-2.5 py-1.5 text-[#7A1F32] hover:bg-[#F3D9CB]"
+                              className="px-2.5 py-1.5 text-[#76263A] hover:bg-[#EAD2C1]"
                             >
                               <Plus size={12} weight="bold" />
                             </button>
                           </div>
-                          <span className="text-sm font-semibold text-[#422B26]">
+                          <span className="text-sm font-semibold text-[#4B3A35]">
                             {formatINR(product.sellingPrice * quantity)}
                           </span>
                         </div>
@@ -186,16 +186,16 @@ export function CartDrawer() {
 
             {/* Footer */}
             {detailedItems.length > 0 && (
-              <div className="border-t border-[#F3D9CB] bg-[#F7E2D5] px-6 py-5 space-y-3">
-                <div className="flex items-center justify-between text-sm text-[#7A1F32]">
+              <div className="border-t border-[#EAD2C1] bg-[#F2E0D2] px-6 py-5 space-y-3">
+                <div className="flex items-center justify-between text-sm text-[#76263A]">
                   <span>Subtotal</span>
-                  <span className="font-semibold text-[#422B26]">{formatINR(subtotal)}</span>
+                  <span className="font-semibold text-[#4B3A35]">{formatINR(subtotal)}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-[#765D54]">
                   <span>Pan-India Shipping</span>
                   <span>{shipping === 0 ? 'Complimentary' : formatINR(shipping)}</span>
                 </div>
-                <div className="flex items-center justify-between border-t border-[#F3D9CB] pt-3 text-base font-semibold text-[#422B26]">
+                <div className="flex items-center justify-between border-t border-[#EAD2C1] pt-3 text-base font-semibold text-[#4B3A35]">
                   <span>Estimated Total</span>
                   <span>{formatINR(subtotal + shipping)}</span>
                 </div>
@@ -203,14 +203,14 @@ export function CartDrawer() {
                   <Link
                     to="/cart"
                     onClick={() => setIsCartOpen(false)}
-                    className="flex items-center justify-center border border-[#7A1F32] px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#7A1F32] transition-colors hover:bg-[#F3D9CB]"
+                    className="flex items-center justify-center border border-[#76263A] px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#76263A] transition-colors hover:bg-[#EAD2C1]"
                   >
                     View Bag
                   </Link>
                   <Link
                     to="/checkout"
                     onClick={() => setIsCartOpen(false)}
-                    className="flex items-center justify-center gap-2 bg-[#7A1F32] px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#F7E2D5] transition-colors hover:bg-[#422B26]"
+                    className="flex items-center justify-center gap-2 bg-[#76263A] px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#F2E0D2] transition-colors hover:bg-[#4B3A35]"
                   >
                     <WhatsappLogo size={16} weight="light" />
                     <span>Checkout</span>

@@ -38,7 +38,7 @@ export function Navbar() {
   return (
     <>
       {/* Top Vintage Wine Announcement Ticker */}
-      <div className="h-[34px] w-full overflow-hidden bg-[#7A1F32] text-[#FBECE3] flex items-center">
+      <div className="h-[34px] w-full overflow-hidden bg-[#76263A] text-[#F9EFE7] flex items-center">
         <div className="animate-marquee text-[9.5px] font-normal uppercase tracking-[0.21em]">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((text, idx) => (
             <span key={idx} className="px-10 whitespace-nowrap">
@@ -48,7 +48,7 @@ export function Navbar() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 h-[76px] w-full border-b border-[#D9B8A8] bg-[#F7E2D5]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 h-[76px] w-full border-b border-[#D5B7A5] bg-[#F2E0D2]/95 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Mobile menu trigger */}
           <div className="flex items-center lg:hidden">
@@ -56,7 +56,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="p-2 -ml-2 text-[#7A1F32] transition-transform active:scale-95"
+              className="p-2 -ml-2 text-[#76263A] transition-transform active:scale-95"
             >
               <List size={22} weight="light" />
             </button>
@@ -67,7 +67,7 @@ export function Navbar() {
             to="/"
             className="shrink-0 flex flex-col items-center lg:items-start leading-none transition-opacity hover:opacity-80"
           >
-            <span className="font-display text-2xl font-medium tracking-[0.24em] text-[#7A1F32]">
+            <span className="font-display text-2xl font-medium tracking-[0.24em] text-[#76263A]">
               ANIYIZHAI
             </span>
             <span className="mt-1 text-[8px] uppercase tracking-[0.26em] text-[#765D54] hidden sm:block">
@@ -88,8 +88,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `whitespace-nowrap text-[11px] xl:text-[12px] uppercase tracking-[0.11em] transition-colors py-1 border-b ${
                     isActive
-                      ? 'border-[#7A1F32] text-[#7A1F32] font-semibold'
-                      : 'border-transparent text-[#422B26] hover:text-[#7A1F32] hover:border-[#B18A55]'
+                      ? 'border-[#76263A] text-[#76263A] font-semibold'
+                      : 'border-transparent text-[#4B3A35] hover:text-[#76263A] hover:border-[#B18A55]'
                   }`
                 }
               >
@@ -104,7 +104,7 @@ export function Navbar() {
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Search collection"
-              className="p-1.5 text-[#7A1F32] transition-colors hover:text-[#422B26] active:scale-95"
+              className="p-1.5 text-[#76263A] transition-colors hover:text-[#4B3A35] active:scale-95"
             >
               <MagnifyingGlass size={20} weight="light" />
             </button>
@@ -113,7 +113,7 @@ export function Navbar() {
               to="/track-order"
               aria-label="Track order"
               title="Track Order"
-              className="hidden sm:inline-flex p-1.5 text-[#7A1F32] transition-colors hover:text-[#422B26] active:scale-95"
+              className="hidden sm:inline-flex p-1.5 text-[#76263A] transition-colors hover:text-[#4B3A35] active:scale-95"
             >
               <Package size={20} weight="light" />
             </Link>
@@ -121,11 +121,11 @@ export function Navbar() {
             <Link
               to="/wishlist"
               aria-label={`Wishlist (${wishlist.length} items)`}
-              className="relative p-1.5 text-[#7A1F32] transition-colors hover:text-[#422B26] active:scale-95"
+              className="relative p-1.5 text-[#76263A] transition-colors hover:text-[#4B3A35] active:scale-95"
             >
               <Heart size={20} weight="light" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center bg-[#7A1F32] px-1 text-[10px] font-semibold text-[#FBECE3]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center bg-[#76263A] px-1 text-[10px] font-semibold text-[#F9EFE7]">
                   {wishlist.length}
                 </span>
               )}
@@ -135,11 +135,11 @@ export function Navbar() {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label={`Shopping bag (${cartCount} items)`}
-              className="relative p-1.5 text-[#7A1F32] transition-colors hover:text-[#422B26] active:scale-95"
+              className="relative p-1.5 text-[#76263A] transition-colors hover:text-[#4B3A35] active:scale-95"
             >
               <ShoppingBag size={20} weight="light" />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center bg-[#7A1F32] px-1 text-[10px] font-semibold text-[#FBECE3]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-[16px] items-center justify-center bg-[#76263A] px-1 text-[10px] font-semibold text-[#F9EFE7]">
                   {cartCount}
                 </span>
               )}
@@ -158,24 +158,24 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-[#422B26]/45 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#4B3A35]/45 backdrop-blur-[2px]"
             />
             <motion.aside
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="fixed inset-y-0 left-0 flex w-[82%] max-w-xs flex-col bg-[#F7E2D5] border-r border-[#D9B8A8] shadow-xl"
+              className="fixed inset-y-0 left-0 flex w-[82%] max-w-xs flex-col bg-[#F2E0D2] border-r border-[#D5B7A5] shadow-xl"
             >
-              <div className="flex h-[76px] items-center justify-between border-b border-[#D9B8A8] px-6">
-                <span className="font-display text-xl font-medium tracking-[0.22em] text-[#7A1F32]">
+              <div className="flex h-[76px] items-center justify-between border-b border-[#D5B7A5] px-6">
+                <span className="font-display text-xl font-medium tracking-[0.22em] text-[#76263A]">
                   ANIYIZHAI
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close navigation menu"
-                  className="p-2 text-[#7A1F32]"
+                  className="p-2 text-[#76263A]"
                 >
                   <X size={20} weight="light" />
                 </button>
@@ -189,10 +189,10 @@ export function Navbar() {
                         end={item.to === '/'}
                         onClick={() => setMobileOpen(false)}
                         className={({ isActive }) =>
-                          `block py-3 text-xs uppercase tracking-[0.12em] border-b border-[#DFBFAE] ${
+                          `block py-3 text-xs uppercase tracking-[0.12em] border-b border-[#DFC3B1] ${
                             isActive
-                              ? 'font-semibold text-[#7A1F32]'
-                              : 'text-[#422B26]'
+                              ? 'font-semibold text-[#76263A]'
+                              : 'text-[#4B3A35]'
                           }`
                         }
                       >
@@ -204,7 +204,7 @@ export function Navbar() {
                     <NavLink
                       to="/track-order"
                       onClick={() => setMobileOpen(false)}
-                      className="block py-3 text-xs uppercase tracking-[0.12em] text-[#422B26] border-b border-[#DFBFAE]"
+                      className="block py-3 text-xs uppercase tracking-[0.12em] text-[#4B3A35] border-b border-[#DFC3B1]"
                     >
                       Track Order
                     </NavLink>
@@ -213,15 +213,15 @@ export function Navbar() {
                     <NavLink
                       to="/faqs"
                       onClick={() => setMobileOpen(false)}
-                      className="block py-3 text-xs uppercase tracking-[0.12em] text-[#422B26]"
+                      className="block py-3 text-xs uppercase tracking-[0.12em] text-[#4B3A35]"
                     >
                       FAQs
                     </NavLink>
                   </li>
                 </ul>
               </nav>
-              <div className="border-t border-[#D9B8A8] bg-[#F3D9CB] px-6 py-5 text-xs text-[#765D54]">
-                <p className="font-semibold text-[#7A1F32]">Pollachi Studio</p>
+              <div className="border-t border-[#D5B7A5] bg-[#EAD2C1] px-6 py-5 text-xs text-[#765D54]">
+                <p className="font-semibold text-[#76263A]">Pollachi Studio</p>
                 <p className="mt-1">WhatsApp: +91 97860 44040</p>
                 <p className="mt-0.5">info@aniyizhai.com</p>
               </div>
